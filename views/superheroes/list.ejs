@@ -1,0 +1,34 @@
+<h2>Lista de Superhéroes</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Imagen</th>
+      <th>Nombre</th>
+      <th>Alias</th>
+      <th>Superpoder</th>
+      <th>Equipo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% superheroes.forEach(hero => { %>
+      <tr>
+        <td>
+          <% if(hero.image) { %>
+            <img src="/images/<%= hero.image %>" alt="<%= hero.alias %>" class="hero-img">
+          <% } %>
+        </td>
+        <td><%= hero.name %></td>
+        <td><%= hero.alias %></td>
+        <td><%= hero.superpower %></td>
+        <td><%= hero.team %></td>
+        <td>
+          <a href="/superheroes/edit/<%= hero._id %>" class="btn">Editar</a>
+          <form action="/superheroes/delete/<%= hero._id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,9 @@
+<h2>Editar Superhéroe</h2>
+<form action="/superheroes/edit/<%= hero._id %>" method="POST">
+  <input type="text" name="name" placeholder="Nombre" value="<%= hero.name %>" required>
+  <input type="text" name="alias" placeholder="Alias" value="<%= hero.alias %>">
+  <input type="text" name="superpower" placeholder="Superpoder" value="<%= hero.superpower %>">
+  <input type="text" name="team" placeholder="Equipo" value="<%= hero.team %>">
+  <input type="text" name="image" placeholder="Nombre archivo imagen" value="<%= hero.image %>">
+  <button type="submit" class="btn">Guardar Cambios</button>
+</form>
